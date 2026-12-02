@@ -39,7 +39,7 @@ public class GeminiVisionServiceTests
     private static GeminiVisionService CreateService(
         FakeHttpMessageHandler handler,
         string apiKey = "TEST_API_KEY",
-        string defaultModel = "gemini-2.5-flash")
+        string defaultModel = "gemini-3.5-flash-lite")
     {
         var httpClient = new HttpClient(handler);
         var options = Options.Create(new GeminiOptions
@@ -139,19 +139,19 @@ public class GeminiVisionServiceTests
             ImageBytes = sampleBytes,
             MimeType = "image/png",
             Prompt = "Опиши схемата.",
-            ModelName = "gemini-2.5-flash"
+            ModelName = "gemini-3.5-flash-lite"
         };
 
         var result = await service.AnalyzeImageAsync(request);
 
         Assert.True(result.Success);
         Assert.Equal("На изображението се вижда синя архитектурна диаграма с три модула.", result.Description);
-        Assert.Equal("gemini-2.5-flash", result.ModelUsed);
+        Assert.Equal("gemini-3.5-flash-lite", result.ModelUsed);
         Assert.Equal("image/png", result.MimeType);
         Assert.Equal(sampleBytes.Length, result.ImageSizeBytes);
 
         Assert.NotNull(handler.LastRequest);
-        Assert.Contains("gemini-2.5-flash:generateContent", handler.LastRequest!.RequestUri!.ToString());
+        Assert.Contains("gemini-3.5-flash-lite:generateContent", handler.LastRequest!.RequestUri!.ToString());
         Assert.NotNull(handler.LastRequestBody);
         Assert.Contains(Convert.ToBase64String(sampleBytes), handler.LastRequestBody);
         Assert.Contains("Опиши схемата.", handler.LastRequestBody);
@@ -195,7 +195,7 @@ public class GeminiVisionServiceTests
         var service = CreateService(handler);
         var controller = new VisionController(service, NullLogger<VisionController>.Instance);
 
-        var actionResult = await controller.Analyze(null, "Тест", "gemini-2.5-flash");
+        var actionResult = await controller.Analyze(null, "Тест", "gemini-3.5-flash-lite");
 
         var badRequest = Assert.IsType<BadRequestObjectResult>(actionResult.Result);
         var payload = Assert.IsType<ImageAnalysisResult>(badRequest.Value);
@@ -235,7 +235,7 @@ public class GeminiVisionServiceTests
             ContentType = "image/png"
         };
 
-        var actionResult = await controller.Analyze(formFile, "Опиши снимката", "gemini-2.5-flash");
+        var actionResult = await controller.Analyze(formFile, "Опиши снимката", "gemini-3.5-flash-lite");
 
         var okResult = Assert.IsType<OkObjectResult>(actionResult.Result);
         var payload = Assert.IsType<ImageAnalysisResult>(okResult.Value);

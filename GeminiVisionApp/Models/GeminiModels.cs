@@ -6,7 +6,7 @@ namespace GeminiVisionApp.Models;
 public class ImageAnalysisRequest
 {
     public string Prompt { get; set; } = "Опиши подробно какво се вижда на това изображение на български език.";
-    public string ModelName { get; set; } = "gemini-3.8-flash";
+    public string ModelName { get; set; } = "gemini-3.5-flash-lite";
     public byte[] ImageBytes { get; set; } = Array.Empty<byte>();
     public string MimeType { get; set; } = "image/png";
     public string FileName { get; set; } = string.Empty;
@@ -34,6 +34,6 @@ public class GeminiOptions
 {
     public const string SectionName = "Gemini";
     public string ApiKey { get; set; } = string.Empty;
-    public string DefaultModel { get; set; } = "gemini-3.8-flash";
+    public string DefaultModel { get; set; } = "gemini-3.5-flash-lite";
     public string BaseUrl { get; set; } = "https://generativelanguage.googleapis.com/v1beta/models";
 }

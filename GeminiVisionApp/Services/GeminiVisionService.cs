@@ -86,9 +86,15 @@ public class GeminiVisionService : IGeminiVisionService
             ? _options.DefaultModel
             : request.ModelName.Trim();
 
-        var prompt = string.IsNullOrWhiteSpace(request.Prompt)
-            ? "Опиши подробно какво се вижда на това изображение на български език."
+        var userPrompt = string.IsNullOrWhiteSpace(request.Prompt)
+            ? "Разпознай всички обекти на изображението."
             : request.Prompt.Trim();
+
+        var prompt = userPrompt +
+            "\n\nВърни резултата единствено като валиден JSON масив. " +
+            "За всеки разпознат обект включи следните полета: " +
+            "name, description, location, confidence. " +
+            "Не добавяй Markdown или текст извън JSON масива.";
 
         var base64Image = Convert.ToBase64String(request.ImageBytes);
 
@@ -97,21 +103,25 @@ public class GeminiVisionService : IGeminiVisionService
         {
             contents = new[]
             {
+        new
+        {
+            parts = new object[]
+            {
+                new { text = prompt },
                 new
                 {
-                    parts = new object[]
+                    inline_data = new
                     {
-                        new { text = prompt },
-                        new
-                        {
-                            inline_data = new
-                            {
-                                mime_type = mimeType,
-                                data = base64Image
-                            }
-                        }
+                        mime_type = mimeType,
+                        data = base64Image
                     }
                 }
+            }
+        }
+    },
+            generationConfig = new
+            {
+                responseMimeType = "application/json"
             }
         };
 
