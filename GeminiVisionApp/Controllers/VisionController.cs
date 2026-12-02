@@ -62,6 +62,60 @@ public class VisionController : ControllerBase
         return Ok(result);
     }
 
+    [HttpPost("compare")]
+    public async Task<ActionResult<ModelComparisonResult>> CompareModels(
+    [FromForm] IFormFile? image,
+    [FromForm] string? prompt,
+    CancellationToken cancellationToken = default)
+    {
+        if (image == null || image.Length == 0)
+        {
+            return BadRequest(new
+            {
+                errorMessage = "Моля, качете изображение за сравнение."
+            });
+        }
+
+        using var memoryStream = new MemoryStream();
+        await image.CopyToAsync(memoryStream, cancellationToken);
+
+        var imageBytes = memoryStream.ToArray();
+
+        var comparisonPrompt = string.IsNullOrWhiteSpace(prompt)
+            ? "Разчети целия текст от изображението. Ако има таблица, извлечи всички редове и колони."
+            : prompt.Trim();
+
+        var flashLiteResult = await _visionService.AnalyzeImageAsync(
+            new ImageAnalysisRequest
+            {
+                ImageBytes = imageBytes,
+                MimeType = image.ContentType,
+                FileName = image.FileName,
+                Prompt = comparisonPrompt,
+                ModelName = "gemini-3.5-flash-lite"
+            },
+            cancellationToken);
+
+        var flashResult = await _visionService.AnalyzeImageAsync(
+            new ImageAnalysisRequest
+            {
+                ImageBytes = imageBytes,
+                MimeType = image.ContentType,
+                FileName = image.FileName,
+                Prompt = comparisonPrompt,
+                ModelName = "gemini-3.8-flash"
+            },
+            cancellationToken);
+
+        var comparison = new ModelComparisonResult
+        {
+            FlashLiteResult = flashLiteResult,
+            FlashResult = flashResult
+        };
+
+        return Ok(comparison);
+    }
+
     /// <summary>
     /// Връща статус на услугата за проверка на работоспособността.
     /// </summary>

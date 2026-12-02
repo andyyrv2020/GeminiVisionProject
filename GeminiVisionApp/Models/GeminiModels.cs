@@ -37,3 +37,9 @@ public class GeminiOptions
     public string DefaultModel { get; set; } = "gemini-3.5-flash-lite";
     public string BaseUrl { get; set; } = "https://generativelanguage.googleapis.com/v1beta/models";
 }
+
+public class ModelComparisonResult
+{
+    public ImageAnalysisResult FlashLiteResult { get; set; } = new();
+    public ImageAnalysisResult FlashResult { get; set; } = new();
+}
