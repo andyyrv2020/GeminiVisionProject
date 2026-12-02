@@ -10,4 +10,11 @@ public interface IGeminiVisionService
     Task<ImageAnalysisResult> AnalyzeImageAsync(
         ImageAnalysisRequest request,
         CancellationToken cancellationToken = default);
+
+    Task<ImageAnalysisResult> CompareImagesAsync(
+        ImageAnalysisRequest firstImage,
+        ImageAnalysisRequest secondImage,
+        string prompt,
+        CancellationToken cancellationToken = default);
+
 }

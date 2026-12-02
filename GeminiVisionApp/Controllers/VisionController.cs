@@ -116,6 +116,62 @@ public class VisionController : ControllerBase
         return Ok(comparison);
     }
 
+    [HttpPost("compare-images")]
+    public async Task<ActionResult<ImageAnalysisResult>> CompareImages(
+    [FromForm] IFormFile? image1,
+    [FromForm] IFormFile? image2,
+    [FromForm] string? prompt,
+    CancellationToken cancellationToken = default)
+    {
+        if (image1 == null || image1.Length == 0 ||
+            image2 == null || image2.Length == 0)
+        {
+            return BadRequest(new
+            {
+                errorMessage = "Моля, качете и двете изображения."
+            });
+        }
+
+        using var stream1 = new MemoryStream();
+        using var stream2 = new MemoryStream();
+
+        await image1.CopyToAsync(stream1, cancellationToken);
+        await image2.CopyToAsync(stream2, cancellationToken);
+
+        var firstRequest = new ImageAnalysisRequest
+        {
+            ImageBytes = stream1.ToArray(),
+            MimeType = string.IsNullOrWhiteSpace(image1.ContentType) ? "image/png" : image1.ContentType,
+            FileName = image1.FileName,
+            ModelName = "gemini-3.5-flash-lite"
+        };
+
+        var secondRequest = new ImageAnalysisRequest
+        {
+            ImageBytes = stream2.ToArray(),
+            MimeType = string.IsNullOrWhiteSpace(image2.ContentType) ? "image/png" : image2.ContentType,
+            FileName = image2.FileName,
+            ModelName = "gemini-3.5-flash-lite"
+        };
+
+        var comparisonPrompt = string.IsNullOrWhiteSpace(prompt)
+            ? "Сравни двете изображения. Опиши подробно приликите и разликите между тях на български език."
+            : prompt;
+
+        var result = await _visionService.CompareImagesAsync(
+            firstRequest,
+            secondRequest,
+            comparisonPrompt,
+            cancellationToken);
+
+        if (!result.Success)
+        {
+            return BadRequest(result);
+        }
+
+        return Ok(result);
+    }
+
     /// <summary>
     /// Връща статус на услугата за проверка на работоспособността.
     /// </summary>
@@ -129,4 +185,6 @@ public class VisionController : ControllerBase
             Timestamp = DateTime.UtcNow
         });
     }
+
+
 }
