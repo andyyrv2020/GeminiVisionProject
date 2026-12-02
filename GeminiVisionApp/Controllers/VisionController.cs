@@ -47,7 +47,7 @@ public class VisionController : ControllerBase
             Prompt = string.IsNullOrWhiteSpace(prompt)
                 ? "Опиши подробно какво се вижда на това изображение на български език. Посочи основните обекти, цветове, текст и контекст."
                 : prompt,
-            ModelName = string.IsNullOrWhiteSpace(model) ? "gemini-2.5-flash" : model
+            ModelName = string.IsNullOrWhiteSpace(model) ? "gemini-3.8-flash" : model
         };
 
         _logger.LogInformation("Анализиране на изображение '{FileName}' ({Size} байта) с модел {Model}",
@@ -58,7 +58,7 @@ public class VisionController : ControllerBase
         {
             return BadRequest(result);
         }
-
+        c
         return Ok(result);
     }
 
