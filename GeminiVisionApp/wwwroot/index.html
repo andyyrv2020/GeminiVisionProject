@@ -102,15 +102,15 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
         }
 
-        .card h2 {
-            font-size: 1.2rem;
-            margin-bottom: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 0.75rem;
-        }
+            .card h2 {
+                font-size: 1.2rem;
+                margin-bottom: 1.2rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                border-bottom: 1px solid var(--card-border);
+                padding-bottom: 0.75rem;
+            }
 
         .form-group {
             margin-bottom: 1.25rem;
@@ -134,17 +134,17 @@
             background: rgba(15, 23, 42, 0.5);
         }
 
-        .upload-zone:hover, .upload-zone.dragover {
-            border-color: var(--accent);
-            background: var(--accent-light);
-        }
+            .upload-zone:hover, .upload-zone.dragover {
+                border-color: var(--accent);
+                background: var(--accent-light);
+            }
 
-        .upload-zone input[type="file"] {
-            display: block;
-            margin: 0.75rem auto 0;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
+            .upload-zone input[type="file"] {
+                display: block;
+                margin: 0.75rem auto 0;
+                color: var(--text-muted);
+                font-size: 0.88rem;
+            }
 
         .sample-buttons {
             display: flex;
@@ -164,9 +164,9 @@
             transition: background 0.15s;
         }
 
-        .btn-sample:hover {
-            background: #475569;
-        }
+            .btn-sample:hover {
+                background: #475569;
+            }
 
         select, textarea {
             width: 100%;
@@ -179,10 +179,10 @@
             font-family: inherit;
         }
 
-        select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
+            select:focus, textarea:focus {
+                outline: none;
+                border-color: var(--accent);
+            }
 
         textarea {
             resize: vertical;
@@ -203,13 +203,13 @@
             justify-content: center;
         }
 
-        .preview-box img {
-            max-width: 100%;
-            max-height: 240px;
-            border-radius: 8px;
-            display: none;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-        }
+            .preview-box img {
+                max-width: 100%;
+                max-height: 240px;
+                border-radius: 8px;
+                display: none;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            }
 
         .preview-placeholder {
             color: var(--text-muted);
@@ -233,14 +233,14 @@
             gap: 0.5rem;
         }
 
-        .btn-submit:hover {
-            opacity: 0.95;
-        }
+            .btn-submit:hover {
+                opacity: 0.95;
+            }
 
-        .btn-submit:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
+            .btn-submit:disabled {
+                opacity: 0.55;
+                cursor: not-allowed;
+            }
 
         .meta-bar {
             display: flex;
@@ -258,9 +258,9 @@
             color: #cbd5e1;
         }
 
-        .meta-pill strong {
-            color: #60a5fa;
-        }
+            .meta-pill strong {
+                color: #60a5fa;
+            }
 
         .result-box {
             background: #0f172a;
@@ -284,32 +284,54 @@
             display: none;
         }
 
-        .status-banner.success {
-            display: block;
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            color: #6ee7b7;
-        }
+            .status-banner.success {
+                display: block;
+                background: rgba(16, 185, 129, 0.15);
+                border: 1px solid rgba(16, 185, 129, 0.4);
+                color: #6ee7b7;
+            }
 
-        .status-banner.error {
-            display: block;
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #fca5a5;
-        }
+            .status-banner.error {
+                display: block;
+                background: rgba(239, 68, 68, 0.15);
+                border: 1px solid rgba(239, 68, 68, 0.4);
+                color: #fca5a5;
+            }
 
-        .status-banner.loading {
-            display: block;
-            background: rgba(59, 130, 246, 0.15);
-            border: 1px solid rgba(59, 130, 246, 0.4);
-            color: #93c5fd;
-        }
+            .status-banner.loading {
+                display: block;
+                background: rgba(59, 130, 246, 0.15);
+                border: 1px solid rgba(59, 130, 246, 0.4);
+                color: #93c5fd;
+            }
 
         footer {
             margin-top: 2rem;
             text-align: center;
             color: var(--text-muted);
             font-size: 0.85rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+            .comparison-grid .card {
+                min-width: 0;
+            }
+
+            .comparison-grid .result-box {
+                min-height: 250px;
+                font-size: 0.9rem;
+            }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -372,6 +394,11 @@
                     <button type="submit" class="btn-submit" id="analyzeBtn">
                         <span>Анализирай изображението с Gemini AI</span>
                     </button>
+
+                    <button type="button" class="btn-submit" id="compareBtn"
+                            style="margin-top: 12px; background: linear-gradient(90deg, #059669, #0d9488);">
+                        <span>Сравни Gemini моделите</span>
+                    </button>
                 </form>
             </div>
 
@@ -389,6 +416,33 @@
                 </div>
 
                 <div class="result-box" id="resultOutput">Тук ще се появи генерираното от Google Gemini описание на качената снимка...</div>
+                <div id="comparisonSection" style="display: none; margin-top: 25px;">
+                    <h2>Сравнение на Gemini моделите</h2>
+
+                    <div id="comparisonStatus" class="status-banner"></div>
+
+                    <div class="comparison-grid">
+
+                        <div class="card">
+                            <h3>Gemini 3.5 Flash-Lite</h3>
+                            <p>
+                                Време за отговор:
+                                <strong id="flashLiteTime">—</strong>
+                            </p>
+                            <div class="result-box" id="flashLiteResult"></div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Gemini 3.8 Flash</h3>
+                            <p>
+                                Време за отговор:
+                                <strong id="flashTime">—</strong>
+                            </p>
+                            <div class="result-box" id="flashResult"></div>
+                        </div>
+
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -398,192 +452,285 @@
     </div>
 
     <script>
-        const imageInput = document.getElementById('imageInput');
-        const imagePreview = document.getElementById('imagePreview');
-        const previewPlaceholder = document.getElementById('previewPlaceholder');
-        const visionForm = document.getElementById('visionForm');
-        const analyzeBtn = document.getElementById('analyzeBtn');
-        const statusBanner = document.getElementById('statusBanner');
-        const resultOutput = document.getElementById('resultOutput');
-        const metaModel = document.getElementById('metaModel');
-        const metaTime = document.getElementById('metaTime');
-        const metaSize = document.getElementById('metaSize');
-        const metaMime = document.getElementById('metaMime');
+                const imageInput = document.getElementById('imageInput');
+                const imagePreview = document.getElementById('imagePreview');
+                const previewPlaceholder = document.getElementById('previewPlaceholder');
+                const visionForm = document.getElementById('visionForm');
+                const analyzeBtn = document.getElementById('analyzeBtn');
+                const statusBanner = document.getElementById('statusBanner');
+                const resultOutput = document.getElementById('resultOutput');
+                const metaModel = document.getElementById('metaModel');
+                const metaTime = document.getElementById('metaTime');
+                const metaSize = document.getElementById('metaSize');
+                const metaMime = document.getElementById('metaMime');
+                const compareBtn = document.getElementById('compareBtn');
+                const comparisonSection = document.getElementById('comparisonSection');
+                const comparisonStatus = document.getElementById('comparisonStatus');
 
-        let currentBlob = null;
-        let currentFileName = '';
+                const flashLiteTime = document.getElementById('flashLiteTime');
+                const flashTime = document.getElementById('flashTime');
 
-        function showPreview(fileOrBlob, fileName) {
-            currentBlob = fileOrBlob;
-            currentFileName = fileName || 'image.png';
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                imagePreview.src = e.target.result;
-                imagePreview.style.display = 'block';
-                previewPlaceholder.style.display = 'none';
-            };
-            reader.readAsDataURL(fileOrBlob);
-        }
+                const flashLiteResult = document.getElementById('flashLiteResult');
+                const flashResult = document.getElementById('flashResult');
 
-        imageInput.addEventListener('change', () => {
-            if (imageInput.files && imageInput.files[0]) {
-                showPreview(imageInput.files[0], imageInput.files[0].name);
-            }
-        });
 
-        // Генериране на примерна схема чрез HTML5 Canvas за лесно тестване
-        function generateSampleImage(type) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 640;
-            canvas.height = 360;
-            const ctx = canvas.getContext('2d');
+                let currentBlob = null;
+                let currentFileName = '';
 
-            if (type === 'architecture') {
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(0, 0, 640, 360);
+                function showPreview(fileOrBlob, fileName) {
+                    currentBlob = fileOrBlob;
+                    currentFileName = fileName || 'image.png';
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imagePreview.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                        previewPlaceholder.style.display = 'none';
+                    };
+                    reader.readAsDataURL(fileOrBlob);
+                }
 
-                ctx.fillStyle = '#38bdf8';
-                ctx.font = 'bold 22px sans-serif';
-                ctx.fillText('ASP.NET Core + Google Gemini AI Vision', 110, 45);
-
-                // Блок 1: Браузър клиент
-                ctx.fillStyle = '#1e40af';
-                ctx.fillRect(40, 110, 150, 120);
-                ctx.strokeStyle = '#60a5fa';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(40, 110, 150, 120);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 16px sans-serif';
-                ctx.fillText('Web Browser', 65, 160);
-                ctx.font = '13px sans-serif';
-                ctx.fillText('Upload Image + Prompt', 50, 190);
-
-                // Блок 2: ASP.NET API
-                ctx.fillStyle = '#065f46';
-                ctx.fillRect(245, 110, 150, 120);
-                ctx.strokeStyle = '#34d399';
-                ctx.strokeRect(245, 110, 150, 120);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 16px sans-serif';
-                ctx.fillText('ASP.NET Core 8', 260, 160);
-                ctx.font = '13px sans-serif';
-                ctx.fillText('VisionController', 272, 190);
-
-                // Блок 3: Gemini AI
-                ctx.fillStyle = '#5b21b6';
-                ctx.fillRect(450, 110, 150, 120);
-                ctx.strokeStyle = '#a78bfa';
-                ctx.strokeRect(450, 110, 150, 120);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 16px sans-serif';
-                ctx.fillText('Google Gemini', 468, 160);
-                ctx.font = '13px sans-serif';
-                ctx.fillText('Multimodal API', 480, 190);
-
-                // Стрелки
-                ctx.strokeStyle = '#facc15';
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.moveTo(195, 170);
-                ctx.lineTo(240, 170);
-                ctx.moveTo(400, 170);
-                ctx.lineTo(445, 170);
-                ctx.stroke();
-
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '15px sans-serif';
-                ctx.fillText('ФМИ • ПУ „Паисий Хилендарски" • Упражнение по ИИ', 135, 310);
-            } else {
-                ctx.fillStyle = '#fefce8';
-                ctx.fillRect(0, 0, 640, 360);
-
-                // Червен кръг
-                ctx.fillStyle = '#ef4444';
-                ctx.beginPath();
-                ctx.arc(140, 170, 70, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Син квадрат
-                ctx.fillStyle = '#3b82f6';
-                ctx.fillRect(260, 100, 130, 130);
-
-                // Зелен триъгълник
-                ctx.fillStyle = '#10b981';
-                ctx.beginPath();
-                ctx.moveTo(510, 95);
-                ctx.lineTo(440, 235);
-                ctx.lineTo(580, 235);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.fillStyle = '#1e293b';
-                ctx.font = 'bold 22px sans-serif';
-                ctx.fillText('Тестови геометрични фигури: Кръг, Квадрат, Триъгълник', 45, 50);
-            }
-
-            canvas.toBlob((blob) => {
-                const fileName = type === 'architecture' ? 'ai-architecture-diagram.png' : 'geometric-shapes.png';
-                const file = new File([blob], fileName, { type: 'image/png' });
-                const dt = new DataTransfer();
-                dt.items.add(file);
-                imageInput.files = dt.files;
-                showPreview(file, fileName);
-            }, 'image/png');
-        }
-
-        document.getElementById('btnSampleArchitecture').addEventListener('click', () => generateSampleImage('architecture'));
-        document.getElementById('btnSampleShapes').addEventListener('click', () => generateSampleImage('shapes'));
-
-        visionForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const fileToSend = (imageInput.files && imageInput.files[0]) ? imageInput.files[0] : currentBlob;
-            if (!fileToSend) {
-                statusBanner.className = 'status-banner error';
-                statusBanner.textContent = 'Моля, изберете изображение или натиснете бутона за генериране на примерна схема!';
-                return;
-            }
-
-            const formData = new FormData();
-            formData.append('image', fileToSend, currentFileName || 'upload.png');
-            formData.append('prompt', document.getElementById('promptInput').value);
-            formData.append('model', document.getElementById('modelSelect').value);
-
-            analyzeBtn.disabled = true;
-            statusBanner.className = 'status-banner loading';
-            statusBanner.textContent = 'Изпращане на мултимодална заявка към Google Gemini API... Моля, изчакайте.';
-            resultOutput.textContent = 'Анализиране на изображението...';
-
-            try {
-                const response = await fetch('/api/vision/analyze', {
-                    method: 'POST',
-                    body: formData
+                imageInput.addEventListener('change', () => {
+                    if (imageInput.files && imageInput.files[0]) {
+                        showPreview(imageInput.files[0], imageInput.files[0].name);
+                    }
                 });
 
-                const data = await response.json();
+                // Генериране на примерна схема чрез HTML5 Canvas за лесно тестване
+                function generateSampleImage(type) {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 640;
+                    canvas.height = 360;
+                    const ctx = canvas.getContext('2d');
 
-                metaModel.textContent = data.modelUsed || document.getElementById('modelSelect').value;
-                metaTime.textContent = data.elapsedMilliseconds ? `${data.elapsedMilliseconds} ms` : '—';
-                metaSize.textContent = data.imageSizeBytes ? `${(data.imageSizeBytes / 1024).toFixed(1)} KB` : '—';
-                metaMime.textContent = data.mimeType || '—';
+                    if (type === 'architecture') {
+                        ctx.fillStyle = '#0f172a';
+                        ctx.fillRect(0, 0, 640, 360);
 
-                if (response.ok && data.success) {
-                    statusBanner.className = 'status-banner success';
-                    statusBanner.textContent = 'Анализът завърши успешно!';
-                    resultOutput.textContent = data.description;
-                } else {
-                    statusBanner.className = 'status-banner error';
-                    statusBanner.textContent = data.errorMessage || 'Възникна грешка при анализа на изображението.';
-                    resultOutput.textContent = data.errorMessage || 'Неуспешен анализ.';
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.font = 'bold 22px sans-serif';
+                        ctx.fillText('ASP.NET Core + Google Gemini AI Vision', 110, 45);
+
+                        // Блок 1: Браузър клиент
+                        ctx.fillStyle = '#1e40af';
+                        ctx.fillRect(40, 110, 150, 120);
+                        ctx.strokeStyle = '#60a5fa';
+                        ctx.lineWidth = 3;
+                        ctx.strokeRect(40, 110, 150, 120);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 16px sans-serif';
+                        ctx.fillText('Web Browser', 65, 160);
+                        ctx.font = '13px sans-serif';
+                        ctx.fillText('Upload Image + Prompt', 50, 190);
+
+                        // Блок 2: ASP.NET API
+                        ctx.fillStyle = '#065f46';
+                        ctx.fillRect(245, 110, 150, 120);
+                        ctx.strokeStyle = '#34d399';
+                        ctx.strokeRect(245, 110, 150, 120);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 16px sans-serif';
+                        ctx.fillText('ASP.NET Core 8', 260, 160);
+                        ctx.font = '13px sans-serif';
+                        ctx.fillText('VisionController', 272, 190);
+
+                        // Блок 3: Gemini AI
+                        ctx.fillStyle = '#5b21b6';
+                        ctx.fillRect(450, 110, 150, 120);
+                        ctx.strokeStyle = '#a78bfa';
+                        ctx.strokeRect(450, 110, 150, 120);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 16px sans-serif';
+                        ctx.fillText('Google Gemini', 468, 160);
+                        ctx.font = '13px sans-serif';
+                        ctx.fillText('Multimodal API', 480, 190);
+
+                        // Стрелки
+                        ctx.strokeStyle = '#facc15';
+                        ctx.lineWidth = 4;
+                        ctx.beginPath();
+                        ctx.moveTo(195, 170);
+                        ctx.lineTo(240, 170);
+                        ctx.moveTo(400, 170);
+                        ctx.lineTo(445, 170);
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#94a3b8';
+                        ctx.font = '15px sans-serif';
+                        ctx.fillText('ФМИ • ПУ „Паисий Хилендарски" • Упражнение по ИИ', 135, 310);
+                    } else {
+                        ctx.fillStyle = '#fefce8';
+                        ctx.fillRect(0, 0, 640, 360);
+
+                        // Червен кръг
+                        ctx.fillStyle = '#ef4444';
+                        ctx.beginPath();
+                        ctx.arc(140, 170, 70, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Син квадрат
+                        ctx.fillStyle = '#3b82f6';
+                        ctx.fillRect(260, 100, 130, 130);
+
+                        // Зелен триъгълник
+                        ctx.fillStyle = '#10b981';
+                        ctx.beginPath();
+                        ctx.moveTo(510, 95);
+                        ctx.lineTo(440, 235);
+                        ctx.lineTo(580, 235);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        ctx.fillStyle = '#1e293b';
+                        ctx.font = 'bold 22px sans-serif';
+                        ctx.fillText('Тестови геометрични фигури: Кръг, Квадрат, Триъгълник', 45, 50);
+                    }
+
+                    canvas.toBlob((blob) => {
+                        const fileName = type === 'architecture' ? 'ai-architecture-diagram.png' : 'geometric-shapes.png';
+                        const file = new File([blob], fileName, { type: 'image/png' });
+                        const dt = new DataTransfer();
+                        dt.items.add(file);
+                        imageInput.files = dt.files;
+                        showPreview(file, fileName);
+                    }, 'image/png');
                 }
-            } catch (err) {
-                statusBanner.className = 'status-banner error';
-                statusBanner.textContent = 'Мрежова грешка при връзка със сървъра: ' + err.message;
-                resultOutput.textContent = 'Грешка: ' + err.message;
-            } finally {
-                analyzeBtn.disabled = false;
-            }
+
+                document.getElementById('btnSampleArchitecture').addEventListener('click', () => generateSampleImage('architecture'));
+                document.getElementById('btnSampleShapes').addEventListener('click', () => generateSampleImage('shapes'));
+
+                visionForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const fileToSend = (imageInput.files && imageInput.files[0]) ? imageInput.files[0] : currentBlob;
+                    if (!fileToSend) {
+                        statusBanner.className = 'status-banner error';
+                        statusBanner.textContent = 'Моля, изберете изображение или натиснете бутона за генериране на примерна схема!';
+                        return;
+                    }
+
+                    const formData = new FormData();
+                    formData.append('image', fileToSend, currentFileName || 'upload.png');
+                    formData.append('prompt', document.getElementById('promptInput').value);
+                    formData.append('model', document.getElementById('modelSelect').value);
+
+                    analyzeBtn.disabled = true;
+                    statusBanner.className = 'status-banner loading';
+                    statusBanner.textContent = 'Изпращане на мултимодална заявка към Google Gemini API... Моля, изчакайте.';
+                    resultOutput.textContent = 'Анализиране на изображението...';
+
+                    try {
+                        const response = await fetch('/api/vision/analyze', {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const data = await response.json();
+
+                        metaModel.textContent = data.modelUsed || document.getElementById('modelSelect').value;
+                        metaTime.textContent = data.elapsedMilliseconds ? `${data.elapsedMilliseconds} ms` : '—';
+                        metaSize.textContent = data.imageSizeBytes ? `${(data.imageSizeBytes / 1024).toFixed(1)} KB` : '—';
+                        metaMime.textContent = data.mimeType || '—';
+
+                        if (response.ok && data.success) {
+                            statusBanner.className = 'status-banner success';
+                            statusBanner.textContent = 'Анализът завърши успешно!';
+                            resultOutput.textContent = data.description;
+                        } else {
+                            statusBanner.className = 'status-banner error';
+                            statusBanner.textContent = data.errorMessage || 'Възникна грешка при анализа на изображението.';
+                            resultOutput.textContent = data.errorMessage || 'Неуспешен анализ.';
+                        }
+                    } catch (err) {
+                        statusBanner.className = 'status-banner error';
+                        statusBanner.textContent = 'Мрежова грешка при връзка със сървъра: ' + err.message;
+                        resultOutput.textContent = 'Грешка: ' + err.message;
+                    } finally {
+                        analyzeBtn.disabled = false;
+                    }
+                });
+
+compareBtn.addEventListener('click', async () => {
+    const fileToSend = (imageInput.files && imageInput.files[0])
+        ? imageInput.files[0]
+        : currentBlob;
+
+    if (!fileToSend) {
+        comparisonSection.style.display = 'block';
+        comparisonStatus.className = 'status-banner error';
+        comparisonStatus.textContent = 'Моля, изберете изображение!';
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append('image', fileToSend, currentFileName || 'upload.png');
+    formData.append('prompt', document.getElementById('promptInput').value);
+
+    compareBtn.disabled = true;
+    analyzeBtn.disabled = true;
+
+    comparisonSection.style.display = 'block';
+    comparisonStatus.className = 'status-banner loading';
+    comparisonStatus.textContent = 'Сравняване на Gemini моделите...';
+
+    flashLiteResult.textContent = 'Изчакване на резултат...';
+    flashResult.textContent = 'Изчакване на резултат...';
+
+    try {
+        const response = await fetch('/api/vision/compare', {
+            method: 'POST',
+            body: formData
         });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.errorMessage || data.message || 'Грешка при сравнението.'
+            );
+        }
+
+        const lite = data.flashLiteResult;
+        const flash = data.flashResult;
+
+        if (!lite || !flash) {
+            throw new Error('Полученият отговор няма очакваната структура.');
+        }
+
+        flashLiteTime.textContent =
+            lite.elapsedMilliseconds + ' ms';
+
+        flashTime.textContent =
+            flash.elapsedMilliseconds + ' ms';
+
+        flashLiteResult.textContent = lite.success
+            ? lite.description
+            : lite.errorMessage || 'Анализът е неуспешен.';
+
+        flashResult.textContent = flash.success
+            ? flash.description
+            : flash.errorMessage || 'Анализът е неуспешен.';
+
+        const bothSuccessful = lite.success && flash.success;
+
+        comparisonStatus.className = bothSuccessful
+            ? 'status-banner success'
+            : 'status-banner error';
+
+        comparisonStatus.textContent = bothSuccessful
+            ? 'Сравнението завърши успешно!'
+            : 'Един или повече модели не успяха да завършат анализа.';
+
+    } catch (error) {
+        comparisonStatus.className = 'status-banner error';
+        comparisonStatus.textContent = error.message;
+
+    } finally {
+        compareBtn.disabled = false;
+        analyzeBtn.disabled = false;
+    }
+});
+
     </script>
 </body>
 </html>
