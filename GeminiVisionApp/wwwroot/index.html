@@ -400,6 +400,45 @@
                         <span>Сравни Gemini моделите</span>
                     </button>
                 </form>
+                <div style="border-top: 1px solid var(--card-border); margin-top: 25px; padding-top: 20px;">
+                    <h2>3. Сравнение на две изображения</h2>
+
+                    <div class="form-group">
+                        <label for="image1Input">Първо изображение:</label>
+                        <input type="file" id="image1Input"
+                               accept="image/png,image/jpeg,image/webp,image/gif" />
+
+                        <div class="preview-box">
+                            <span class="preview-placeholder" id="image1Placeholder">
+                                Няма избрано първо изображение
+                            </span>
+                            <img id="image1Preview" alt="Първо изображение" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image2Input">Второ изображение:</label>
+                        <input type="file" id="image2Input"
+                               accept="image/png,image/jpeg,image/webp,image/gif" />
+
+                        <div class="preview-box">
+                            <span class="preview-placeholder" id="image2Placeholder">
+                                Няма избрано второ изображение
+                            </span>
+                            <img id="image2Preview" alt="Второ изображение" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="compareImagesPrompt">Задание за сравнение:</label>
+                        <textarea id="compareImagesPrompt">Сравни двете изображения на български език. Посочи основните прилики и разлики, включително обекти, цветове, текст и разположение.</textarea>
+                    </div>
+
+                    <button type="button" class="btn-submit" id="compareImagesBtn"
+                            style="background: linear-gradient(90deg, #059669, #0d9488);">
+                        Сравни двете изображения
+                    </button>
+                </div>
             </div>
 
             <!-- Дясна колона: Резултат -->
@@ -472,6 +511,101 @@
 
                 const flashLiteResult = document.getElementById('flashLiteResult');
                 const flashResult = document.getElementById('flashResult');
+                // Сравнение на две изображения
+                const image1Input = document.getElementById('image1Input');
+                const image2Input = document.getElementById('image2Input');
+                const image1Preview = document.getElementById('image1Preview');
+                const image2Preview = document.getElementById('image2Preview');
+                const image1Placeholder = document.getElementById('image1Placeholder');
+                const image2Placeholder = document.getElementById('image2Placeholder');
+                const compareImagesBtn = document.getElementById('compareImagesBtn');
+
+                function setupImagePreview(input, preview, placeholder) {
+                    input.addEventListener('change', () => {
+                        const file = input.files[0];
+
+                        if (!file) return;
+
+                        const reader = new FileReader();
+
+                        reader.onload = (event) => {
+                            preview.src = event.target.result;
+                            preview.style.display = 'block';
+                            placeholder.style.display = 'none';
+                        };
+
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                setupImagePreview(image1Input, image1Preview, image1Placeholder);
+                setupImagePreview(image2Input, image2Preview, image2Placeholder);
+
+                compareImagesBtn.addEventListener('click', async () => {
+                    const image1 = image1Input.files[0];
+                    const image2 = image2Input.files[0];
+
+                    if (!image1 || !image2) {
+                        statusBanner.className = 'status-banner error';
+                        statusBanner.textContent = 'Моля, изберете и двете изображения!';
+                        return;
+                    }
+
+                    const formData = new FormData();
+
+                    formData.append('image1', image1);
+                    formData.append('image2', image2);
+                    formData.append(
+                        'prompt',
+                        document.getElementById('compareImagesPrompt').value
+                    );
+
+                    compareImagesBtn.disabled = true;
+
+                    statusBanner.className = 'status-banner loading';
+                    statusBanner.textContent = 'Сравняване на двете изображения с Gemini AI...';
+
+                    resultOutput.textContent = 'Анализиране на двете изображения...';
+
+                    try {
+                        const response = await fetch('/api/vision/compare-images', {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const data = await response.json();
+
+                        if (!response.ok || !data.success) {
+                            throw new Error(data.errorMessage || 'Грешка при сравнението.');
+                        }
+
+                        statusBanner.className = 'status-banner success';
+                        statusBanner.textContent = 'Сравнението на изображенията завърши успешно!';
+
+                        resultOutput.textContent = data.description;
+
+                        metaModel.textContent = data.modelUsed || '—';
+                        metaTime.textContent = data.elapsedMilliseconds
+                            ? data.elapsedMilliseconds + ' ms'
+                            : '—';
+
+                        metaSize.textContent = data.imageSizeBytes
+                            ? (data.imageSizeBytes / 1024).toFixed(1) + ' KB'
+                            : '—';
+
+                        metaMime.textContent = data.mimeType || '—';
+
+                    } catch (error) {
+                        statusBanner.className = 'status-banner error';
+                        statusBanner.textContent = error.message;
+                        resultOutput.textContent = 'Грешка: ' + error.message;
+
+                    } finally {
+                        compareImagesBtn.disabled = false;
+                    }
+                });
+
+
 
 
                 let currentBlob = null;
